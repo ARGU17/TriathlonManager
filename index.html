@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triathlon Manager MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Triathlon Manager MVP</p>
+      <h1>Simulador de Triatlón Manager</h1>
+      <p class="subtitle">
+        20 triatletas · 20 equipos · 4 distancias · natación · T1 · bici con drafting · T2 · carrera
+      </p>
+    </div>
+
+    <div class="header-badge">
+      <span id="statusBadge">Listo</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls-panel">
+      <h2>Configuración de carrera</h2>
+
+      <div class="control-grid">
+        <label>
+          Distancia
+          <select id="distanceSelect">
+            <option value="sprint">Sprint</option>
+            <option value="olympic" selected>Olímpico</option>
+            <option value="half">Medio IRONMAN 70.3</option>
+            <option value="ironman">IRONMAN</option>
+          </select>
+        </label>
+
+        <label>
+          Perfil de bici
+          <select id="profileSelect">
+            <option value="flat">Llano</option>
+            <option value="rolling" selected>Rompepiernas</option>
+            <option value="mountain">Montañoso</option>
+            <option value="technical">Técnico</option>
+          </select>
+        </label>
+
+        <label>
+          Calor
+          <select id="heatSelect">
+            <option value="0">Fresco / ideal</option>
+            <option value="1" selected>Templado</option>
+            <option value="2">Caluroso</option>
+            <option value="3">Muy caluroso</option>
+          </select>
+        </label>
+
+        <label class="checkbox-row">
+          <input id="draftingToggle" type="checkbox" checked />
+          Drafting permitido en bici
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="simulateBtn" class="primary-btn">Simular carrera completa</button>
+        <button id="resetBtn" class="secondary-btn">Reset</button>
+      </div>
+
+      <div id="distanceInfo" class="distance-info"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Lectura de carrera</h2>
+      <div id="raceSummary" class="summary-grid"></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="section-title-row">
+        <h2>Clasificación</h2>
+        <span id="raceMeta" class="meta-pill">Sin carrera simulada</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Triatleta</th>
+              <th>Equipo</th>
+              <th>Natación</th>
+              <th>T1</th>
+              <th>Bici</th>
+              <th>T2</th>
+              <th>Carrera</th>
+              <th>Total</th>
+              <th>Gap</th>
+              <th>Energía</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr>
+              <td colspan="11" class="empty-cell">Pulsa “Simular carrera completa”.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <div class="section-title-row">
+        <h2>Log táctico</h2>
+        <span class="meta-pill">Pelotón · cortes · transiciones · parciales</span>
+      </div>
+      <div id="raceLog" class="race-log">
+        <p class="muted">Aquí aparecerán los eventos importantes de la carrera.</p>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <div class="section-title-row">
+        <h2>Base de triatletas</h2>
+        <span class="meta-pill">Ratings 1-100</span>
+      </div>
+      <div id="athleteGrid" class="athlete-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      MVP local sin backend. Lógica simplificada: tiempos por disciplina, transición, fatiga, calor,
+      perfil de bici y grupos de drafting.
+    </p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
