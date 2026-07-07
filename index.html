@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Triathlon Manager MVP</title>
+  <title>Triathlon Manager MVP · Intervals.icu</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,23 +11,16 @@
     <div>
       <p class="eyebrow">Triathlon Manager MVP</p>
       <h1>Simulador de Triatlón Manager</h1>
-      <p class="subtitle">
-        20 triatletas · 20 equipos · 4 distancias · natación · T1 · bici con drafting · T2 · carrera
-      </p>
+      <p class="subtitle">21 triatletas · 21 equipos · 4 distancias · natación · transiciones · bici con drafting · carrera · métricas avanzadas · Intervals.icu</p>
     </div>
-
-    <div class="header-badge">
-      <span id="statusBadge">Listo</span>
-    </div>
+    <div class="header-badge"><span id="statusBadge">Listo</span></div>
   </header>
 
   <main class="layout">
     <section class="panel controls-panel">
       <h2>Configuración de carrera</h2>
-
       <div class="control-grid">
-        <label>
-          Distancia
+        <label>Distancia
           <select id="distanceSelect">
             <option value="sprint">Sprint</option>
             <option value="olympic" selected>Olímpico</option>
@@ -35,9 +28,7 @@
             <option value="ironman">IRONMAN</option>
           </select>
         </label>
-
-        <label>
-          Perfil de bici
+        <label>Perfil de bici
           <select id="profileSelect">
             <option value="flat">Llano</option>
             <option value="rolling" selected>Rompepiernas</option>
@@ -45,9 +36,7 @@
             <option value="technical">Técnico</option>
           </select>
         </label>
-
-        <label>
-          Calor
+        <label>Calor
           <select id="heatSelect">
             <option value="0">Fresco / ideal</option>
             <option value="1" selected>Templado</option>
@@ -55,22 +44,45 @@
             <option value="3">Muy caluroso</option>
           </select>
         </label>
-
         <label class="checkbox-row">
-          <input id="draftingToggle" type="checkbox" checked />
-          Drafting permitido en bici
+          <input id="draftingToggle" type="checkbox" checked /> Drafting permitido en bici
         </label>
       </div>
-
       <div class="button-row">
         <button id="simulateBtn" class="primary-btn">Simular carrera completa</button>
         <button id="resetBtn" class="secondary-btn">Reset</button>
       </div>
-
       <div id="distanceInfo" class="distance-info"></div>
     </section>
 
     <section class="panel">
+      <h2>Triatleta 21 · Intervals.icu</h2>
+      <div class="intervals-box">
+        <p class="muted compact">Configurado como en el simulador realista: API key en navegador para prueba online, usuario Basic Auth <strong>API_KEY</strong>, athlete id <strong>0</strong> por defecto y perfil generado desde actividades.</p>
+        <div class="control-grid">
+          <label>Athlete ID
+            <input id="intervalsAthleteId" type="text" value="0" placeholder="0 o i123456" />
+          </label>
+          <label>API Key Intervals.icu
+            <input id="intervalsApiKey" type="password" placeholder="Pega aquí tu API key" />
+          </label>
+          <label>Ventana de análisis
+            <select id="intervalsLookback">
+              <option value="90">Últimos 90 días</option>
+              <option value="180" selected>Últimos 180 días</option>
+              <option value="365">Últimos 365 días</option>
+            </select>
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="importIntervalsBtn" class="primary-btn">Importar perfil 21</button>
+          <button id="loadDemoIntervalsBtn" class="secondary-btn">Usar demo</button>
+        </div>
+        <div id="intervalsStatus" class="import-status">Perfil 21 cargado con fallback local. Puedes simular ya o importar desde Intervals.icu.</div>
+      </div>
+    </section>
+
+    <section class="panel wide">
       <h2>Lectura de carrera</h2>
       <div id="raceSummary" class="summary-grid"></div>
     </section>
@@ -80,57 +92,37 @@
         <h2>Clasificación</h2>
         <span id="raceMeta" class="meta-pill">Sin carrera simulada</span>
       </div>
-
       <div class="table-wrapper">
         <table class="results-table">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Triatleta</th>
-              <th>Equipo</th>
-              <th>Natación</th>
+              <th>#</th><th>Triatleta</th><th>Equipo</th>
+              <th>Natación</th><th>Ritmo nat.</th><th>FC nat.</th>
               <th>T1</th>
-              <th>Bici</th>
+              <th>Bici</th><th>Vel. bici</th><th>W medios</th><th>W/kg</th><th>FC bici</th>
               <th>T2</th>
-              <th>Carrera</th>
-              <th>Total</th>
-              <th>Gap</th>
-              <th>Energía</th>
+              <th>Carrera</th><th>Ritmo run</th><th>FC run</th>
+              <th>Total</th><th>FC media</th><th>Gap</th><th>Energía</th>
             </tr>
           </thead>
-          <tbody id="resultsBody">
-            <tr>
-              <td colspan="11" class="empty-cell">Pulsa “Simular carrera completa”.</td>
-            </tr>
-          </tbody>
+          <tbody id="resultsBody"><tr><td colspan="20" class="empty-cell">Pulsa “Simular carrera completa”.</td></tr></tbody>
         </table>
       </div>
     </section>
 
     <section class="panel wide">
-      <div class="section-title-row">
-        <h2>Log táctico</h2>
-        <span class="meta-pill">Pelotón · cortes · transiciones · parciales</span>
-      </div>
-      <div id="raceLog" class="race-log">
-        <p class="muted">Aquí aparecerán los eventos importantes de la carrera.</p>
-      </div>
+      <div class="section-title-row"><h2>Log táctico</h2><span class="meta-pill">Pelotón · cortes · transiciones · FC · potencia</span></div>
+      <div id="raceLog" class="race-log"><p class="muted">Aquí aparecerán los eventos importantes de la carrera.</p></div>
     </section>
 
     <section class="panel wide">
-      <div class="section-title-row">
-        <h2>Base de triatletas</h2>
-        <span class="meta-pill">Ratings 1-100</span>
-      </div>
+      <div class="section-title-row"><h2>Base de triatletas</h2><span class="meta-pill">Ratings 1-100 · perfil 21 importable</span></div>
       <div id="athleteGrid" class="athlete-grid"></div>
     </section>
   </main>
 
   <footer class="app-footer">
-    <p>
-      MVP local sin backend. Lógica simplificada: tiempos por disciplina, transición, fatiga, calor,
-      perfil de bici y grupos de drafting.
-    </p>
+    <p>MVP local sin backend. La API key solo vive en memoria del navegador. Para producción conviene mover la llamada a Intervals.icu a backend/proxy seguro.</p>
   </footer>
 
   <script src="data.js"></script>
